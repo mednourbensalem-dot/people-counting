@@ -14,6 +14,8 @@ from collections import OrderedDict
 import cv2
 import numpy as np
 
+import time
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTO = os.path.join(HERE, "models", "deploy.prototxt")
 MODEL = os.path.join(HERE, "models", "mobilenet_iter_73000.caffemodel")
@@ -221,6 +223,9 @@ def main():
     cv2.namedWindow(win, cv2.WINDOW_NORMAL)
     cv2.resizeWindow(win, W, TOTAL_H)
 
+    frames = 0
+    start = time.perf_counter()
+
     while True:
         ret, frame = camera.read()
         if not ret:
@@ -262,12 +267,18 @@ def main():
         cv2.line(frame, (line_x, 0), (line_x, H), (255, 0, 0), 3)
 
         cv2.imshow(win, build_screen(frame, count_in, count_out))
+        frames += 1
 
         key = cv2.waitKey(1) & 0xFF
         if key == ord("q"):
             break
         if key == ord("r"):
             count_in = count_out = 0
+
+    elapsed = time.perf_counter() - start
+    if frames:
+        print(f"Frames: {frames} | Time: {elapsed:.1f}s | Average FPS: {frames / elapsed:.1f}")
+    print(f"Final counts -> IN: {count_in} | OUT: {count_out}")
 
     camera.release()
     cv2.destroyAllWindows()

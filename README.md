@@ -164,3 +164,6 @@ demonstration.
 ## License
 
 MIT
+
+## Demo
+![People counting demo](docs/demo.gif)
