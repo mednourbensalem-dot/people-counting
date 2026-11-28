@@ -165,5 +165,10 @@ demonstration.
 
 MIT
 
+
 ## Demo
-![People counting demo](docs/demo.gif)
+
+![People counting demo](assets/screenshots/demo.gif)
+
+![Working frame](assets/screenshots/working-frame.png)
+![Line crossing](assets/screenshots/line-crossing.png)
