@@ -168,5 +168,4 @@ MIT
 
 ## Demo
 
-![People counting demo](assets/screenshots/demo.gif)
-
+[Watch the demo video](docs/demo.mp4)
